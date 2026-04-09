@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Counselling & Psychometric Assessment</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2ff, #fdfbfb);
+    color: #333;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    background: #1e3a8a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #f59e0b;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+/* SECTIONS */
+section {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* BLOG */
+.blog-placeholder {
+    padding: 40px;
+    background: #e0e7ff;
+    border-radius: 12px;
+}
+
+/* QUIZ */
+.quiz-box {
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.quiz-box button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+}
+
+/* FORM */
+form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form select {
+    margin: 10px 0;
+    padding: 10px;
+}
+
+form button {
+    background: #1e3a8a;
+    color: white;
+    padding: 12px;
+    border: none;
+}
+
+/* FOOTER */
+footer {
+    background: #1e3a8a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div><strong>Career Guidance</strong></div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Shape Your Future with Expert Guidance</h1>
+        <p>Career Counselling & Psychometric Assessment</p>
+        <button onclick="scrollToSection('contact')">Book a Session</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>With 10+ years of experience, I help students discover their ideal career paths using scientific psychometric assessments and expert counselling.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2>Services</h2>
+    <div class="services">
+        <div class="card">
+            <h3>Career Counselling</h3>
+            <p>Personalized career planning sessions.</p>
+        </div>
+        <div class="card">
+            <h3>Psychometric Tests</h3>
+            <p>Understand strengths, aptitude & personality.</p>
+        </div>
+        <div class="card">
+            <h3>Stream Selection</h3>
+            <p>Choose the right academic path.</p>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG -->
+<section>
+    <h2>Latest Blogs</h2>
+    <div class="blog-placeholder">
+        <p>🔗 Blogger.com integration placeholder</p>
+        <p>Your latest articles will appear here.</p>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <h2>Career Quiz Game</h2>
+    <div class="quiz-box">
+        <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+
+        <p id="question">Click Start</p>
+        <input type="number" id="answer" placeholder="Your answer">
+        <button onclick="startQuiz()">Start</button>
+        <button onclick="checkAnswer()">Submit</button>
+        <p id="score">Score: 0</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <form>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Mobile" required>
+        <input type="number" placeholder="Age" required>
+        <select>
+            <option>Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+        <input type="text" placeholder="Education/Qualification">
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Career Counselling</p>
+</footer>
+
+<script>
+// Smooth scroll
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// QUIZ LOGIC
+let num1, num2, score = 0;
+
+function startQuiz() {
+    let difficulty = document.getElementById("difficulty").value;
+
+    if (difficulty === "easy") {
+        num1 = Math.floor(Math.random() * 10);
+        num2 = Math.floor(Math.random() * 10);
+    } else if (difficulty === "medium") {
+        num1 = Math.floor(Math.random() * 50);
+        num2 = Math.floor(Math.random() * 50);
+    } else {
+        num1 = Math.floor(Math.random() * 100);
+        num2 = Math.floor(Math.random() * 100);
+    }
+
+    document.getElementById("question").innerText = `${num1} + ${num2} = ?`;
+}
+
+function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value;
+    if (parseInt(userAnswer) === num1 + num2) {
+        score++;
+        alert("Correct!");
+    } else {
+        alert("Wrong!");
+    }
+    document.getElementById("score").innerText = "Score: " + score;
+    startQuiz();
+}
+</script>
+
+</body>
+</html>
